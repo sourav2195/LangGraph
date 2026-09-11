@@ -1,0 +1,11 @@
+# Python Virtual Environments
+.venv/
+
+# Environment Variables / API Keys
+.env
+
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
