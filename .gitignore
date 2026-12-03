@@ -1,5 +1,6 @@
 # Python Virtual Environments
 .venv/
+venv/
 
 # Environment Variables / API Keys
 .env
@@ -9,3 +10,5 @@ __pycache__/
 *.py[cod]
 *$py.class
 .ipynb_checkpoints/
+**/.env
+**/billing_data/

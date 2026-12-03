@@ -1,0 +1,75 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Simple Python Lambda with least-privilege IAM role
+
+Parameters:
+  FunctionName:
+    Type: String
+    Default: aws-agent-demo-lambda
+
+Resources:
+
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${FunctionName}-execution-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+            Action:
+              - sts:AssumeRole
+
+      Policies:
+        - PolicyName: LambdaCloudWatchLogsPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub
+                  - 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${FunctionName}:*'
+                  - FunctionName: !Ref FunctionName
+
+  LambdaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${FunctionName}'
+      RetentionInDays: 1
+
+  DemoLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Ref FunctionName
+      Runtime: python3.12
+      Handler: index.lambda_handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      MemorySize: 128
+      Timeout: 10
+      Code:
+        ZipFile: |
+          import json
+
+          def lambda_handler(event, context):
+              return {
+                  "statusCode": 200,
+                  "body": json.dumps({
+                      "message": "Hello from AWS Lambda!",
+                      "event": event
+                  })
+              }
+
+Outputs:
+  LambdaFunctionName:
+    Value: !Ref DemoLambda
+
+  LambdaFunctionArn:
+    Value: !GetAtt DemoLambda.Arn
+
+  ExecutionRoleArn:
+    Value: !GetAtt LambdaExecutionRole.Arn
