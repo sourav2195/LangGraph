@@ -26,7 +26,6 @@ llm = ChatOllama(
     temperature=0
 )
 
-
 # --------------------------------------------------
 #  2. Register tools
 # --------------------------------------------------
@@ -39,7 +38,6 @@ tools = [
 ]
 
 llm_with_tools = llm.bind_tools(tools)
-
 
 # --------------------------------------------------
 # 3. Define system prompt

@@ -1,5 +1,8 @@
 from billling.billing_agent import billing_agent
 from langchain_core.messages import HumanMessage
+from dotenv import load_dotenv
+
+load_dotenv()
 
 if __name__ == "__main__":
     print("AWS Billing Agent Started!")
@@ -17,8 +20,8 @@ if __name__ == "__main__":
         })
 
         # Display final response
-        print("\nAWS Billing Assistant:")
-        #print(response["messages"][-1].content)
+        #print("\nAWS Billing Assistant:")
+        print(response["messages"][-1].content)
 
         """
         for message in response["messages"]:
